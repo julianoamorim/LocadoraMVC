@@ -1,0 +1,21 @@
+
+@model Filme
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <form asp-controller="Filmes" asp-action="Cadastrar" method="post">
+        <div class="mb-3">
+            <label for="Filme" class="form-label">Nome do Filme</label>
+            <input type="text" asp-for="Nome" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+        </div>
+        <div class="mb-3">
+            <label for="Aluguel" class="form-label">Valor do Aluguel</label>
+            <input type="text" asp-for="Aluguel" class="form-control" id="exampleInputPassword1">
+        </div>
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+    </form>
+</div>

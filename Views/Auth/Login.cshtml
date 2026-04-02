@@ -1,0 +1,39 @@
+@model LocadoraMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+    <div style="width:300px;">
+
+        <h1 class="mb-4 text-center">@ViewData["Title"]</h1>
+
+        @if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+        }
+
+        <form asp-action="Login" asp-controller="Auth" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-2">
+                <label for="Nome" class="form-label">Nome</label>
+                <input type="text" asp-for="Nome" class="form-control form-control-sm"
+                       placeholder="Seu nome de usuário" autocomplete="username" />
+                <span asp-validation-for="Nome" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="Password" class="form-label">Senha</label>
+                <input type="password" asp-for="Password" class="form-control form-control-sm"
+                       placeholder="••••••••" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-sm">Entrar</button>
+            </div>
+        </form>
+
+    </div>
+</div>

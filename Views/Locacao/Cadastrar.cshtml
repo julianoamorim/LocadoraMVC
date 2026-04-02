@@ -1,0 +1,39 @@
+@model Locacao
+@{
+    ViewData["Title"] = "Nova Locação";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <form asp-controller="Locacao" asp-action="Cadastrar" method="post">
+        <div class="mb-3">
+            <label for="ClienteId" class="form-label">Cliente</label>
+            <select asp-for="ClienteId" class="form-select"
+                    asp-items="@(new SelectList(ViewBag.Cliente, "Id", "Nome"))">
+                <option value="">-- Selecione um Cliente --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="Filmes" class="form-label">Filmes</label>
+            <select name="filmesIds" class="form-select" multiple
+                    asp-items="@(new SelectList(ViewBag.Filmes, "Id", "Nome"))">
+            </select>
+            <div class="form-text">Segure Ctrl (ou Cmd no Mac) para selecionar múltiplos filmes.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="DataLocacao" class="form-label">Data de Locação</label>
+            <input type="date" asp-for="DataLocacao" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="DataDevolucao" class="form-label">Data de Devolução</label>
+            <input type="date" asp-for="DataDevolucao" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
+        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

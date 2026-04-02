@@ -1,0 +1,68 @@
+@* nao usar notacao @page *@
+@model IEnumerable<Locacao>
+@{
+    ViewData["Title"] = "Locação";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Mensagem"] != null)
+{
+    string classe = TempData["Mensagem"]!.ToString()!.Contains("erro", StringComparison.OrdinalIgnoreCase)
+        ? "alert-danger"
+        : "alert-success";
+
+    <div id="alertMensagem" class="alert @classe alert-dismissible fade show" role="alert">
+        @TempData["Mensagem"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <script>
+        setTimeout(function () {
+            var alert = document.getElementById('alertMensagem');
+            if (alert) {
+                alert.classList.remove('show');
+                alert.classList.add('fade');
+                setTimeout(() => alert.remove(), 500); // aguarda a animação do Bootstrap terminar
+            }
+        }, 3000);
+    </script>
+}
+<p><a asp-controller="Locacao" asp-action="Cadastrar" class="btn btn-success">Cadastrar Locação</a></p>
+
+<div class="text-center">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Cliente</th>
+                <th>Filmes</th>
+                <th>Data Locação</th>
+                <th>Data Devolução</th>
+                <th>Valor Total</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var locacao in Model)
+            {
+                <tr>
+                    <td>@locacao.Id</td>
+                    <td>@locacao.Cliente.Nome</td>
+                    <td>@string.Join(", ", locacao.Filmes.Select(f => f.Nome))</td>
+                    <td>@locacao.DataLocacao.ToString("dd/MM/yyyy")</td>
+                    <td>@locacao.DataDevolucao.ToString("dd/MM/yyyy")</td>
+                    <td>@locacao.ValorLocacao().ToString("C2")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@locacao.Id" class="btn btn-warning btn-sm">Alterar</a>
+                        <a asp-action="Details" asp-route-id="@locacao.Id" class="btn btn-primary btn-sm">Detalhes</a>
+                        <form asp-action="Deletar" asp-route-id="@locacao.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger btn-sm">Deletar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
